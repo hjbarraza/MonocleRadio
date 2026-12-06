@@ -716,6 +716,10 @@
   flex: 1;
   text-align: left;
 }
+.resume-kicker,
+.resume-title {
+  display: block; /* inline spans ignore ellipsis and widen the page */
+}
 .resume-kicker {
   color: var(--gold);
   margin-bottom: 1px;
