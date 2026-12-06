@@ -1242,3 +1242,48 @@
   width: 24px;
   height: 24px;
 }
+
+
+/* Landscape phones and iPad mini: one column overflows a short screen, so
+   put the art left and meta + controls right. Tall landscape (big iPads)
+   keeps the portrait column. */
+@media (orientation: landscape) and (max-height: 820px) {
+  .np-inner {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto auto auto 1fr;
+    grid-template-areas:
+      "top  top"
+      "art  ."
+      "art  meta"
+      "art  scrub"
+      "art  volume"
+      "art  controls"
+      "art  .";
+    column-gap: clamp(24px, 5vw, 64px);
+    row-gap: 0;
+    align-items: center;
+    justify-items: center;
+    padding-left: calc(env(safe-area-inset-left) + 24px);
+    padding-right: calc(env(safe-area-inset-right) + 24px);
+  }
+  .np-top { grid-area: top; }
+  .np-art {
+    grid-area: art;
+    justify-self: end;
+    /* Fit the column width and the height left after the top bar */
+    width: min(100%, (100dvh - 120px) * 822 / 616, 480px);
+  }
+  .np-meta { grid-area: meta; min-height: 0; }
+  .np-scrub { grid-area: scrub; }
+  .np-volume { grid-area: volume; }
+  .np-controls { grid-area: controls; }
+  .np-title { font-size: clamp(18px, 2.6vw, 26px); }
+}
+
+/* Short landscape: cap the hero cover so the show grid stays in view.
+   aspect-ratio carries the cap to the width; margin auto centers it. */
+@media (orientation: landscape) and (max-height: 820px) {
+  .hero-art { max-height: 60dvh; }
+}
