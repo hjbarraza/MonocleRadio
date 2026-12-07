@@ -564,6 +564,8 @@ export default function Page() {
 
   // ---------- Render ----------
 
+  const resumeCover = resume && allShows.find((s) => s.slug === resume.slug)?.coverURL;
+
   return (
     <div className="app">
       <div className="panes">
@@ -613,10 +615,7 @@ export default function Page() {
           {/* Continue listening */}
           {resume && (
             <div className="resume-banner">
-              <img
-                src={allShows.find((s) => s.slug === resume.slug)?.coverURL ?? ""}
-                alt=""
-              />
+              {resumeCover && <img src={resumeCover} alt="" />}
               <button
                 className="resume-titles"
                 onClick={() => resumePlayback(resume)}

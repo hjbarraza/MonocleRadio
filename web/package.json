@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test --experimental-strip-types \"tests/*.test.ts\""
+    "test": "node --test --experimental-strip-types \"tests/*.test.ts\"",
+    "test:layout": "node --test --experimental-strip-types tests/layout.e2e.ts"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
@@ -18,6 +19,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "playwright-core": "^1.65.2",
     "typescript": "^5.7.0"
   }
 }
