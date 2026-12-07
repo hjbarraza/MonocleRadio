@@ -26,6 +26,8 @@ interface Current {
   episode: Episode | null;
 }
 
+type Theme = "system" | "light" | "dark";
+
 interface ResumeEntry {
   slug: string;
   title: string;
@@ -121,6 +123,7 @@ export default function Page() {
   const [volume, setVolume] = useState(1);
   const [npOpen, setNpOpen] = useState(false);
   const [resume, setResume] = useState<ResumeEntry | null>(null);
+  const [theme, setTheme] = useState<Theme>("system");
   const lastResumeSave = useRef(0);
   const savedPosRef = useRef(0);
 
@@ -166,6 +169,32 @@ export default function Page() {
       if (view === "schedule") scheduleFirstRef.current = true;
     }
   }, []);
+
+  // Theme: pick up the saved choice (layout.tsx set data-theme before paint);
+  // chooseTheme also syncs the switch and the browser bar colour.
+  useEffect(() => {
+    const t = document.documentElement.dataset.theme;
+    if (t === "light" || t === "dark") chooseTheme(t);
+  }, []);
+
+  function chooseTheme(t: Theme) {
+    setTheme(t);
+    const root = document.documentElement;
+    try {
+      if (t === "system") {
+        delete root.dataset.theme;
+        localStorage.removeItem("theme");
+      } else {
+        root.dataset.theme = t;
+        localStorage.setItem("theme", t);
+      }
+    } catch {}
+    // Browser bar colour: follow the choice; "system" restores each meta's own media.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+      const dark = t === "system" ? m.media.includes("dark") : t === "dark";
+      m.content = dark ? "#141210" : "#FAF7F1";
+    });
+  }
 
   // Restore continue-listening + fetch today's schedule + SW registration
   useEffect(() => {
@@ -757,6 +786,22 @@ export default function Page() {
               })}
             </div>
           )}
+          <footer className="theme-row">
+            <span className="kicker">Appearance</span>
+            <div className="home-tabs" role="radiogroup" aria-label="Appearance">
+              {(["system", "light", "dark"] as const).map((t) => (
+                <button
+                  key={t}
+                  role="radio"
+                  aria-checked={theme === t}
+                  className={theme === t ? "active" : ""}
+                  onClick={() => chooseTheme(t)}
+                >
+                  {t[0].toUpperCase() + t.slice(1)}
+                </button>
+              ))}
+            </div>
+          </footer>
           <div style={{ height: 96 }} />
         </aside>
 
